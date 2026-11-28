@@ -23,3 +23,8 @@ app:
   jwt:
     secret: ${JWT_SECRET}
     expiration-minutes: 60
+  base-url: ${APP_BASE_URL:http://localhost:8081}
+  cookie-secure: ${COOKIE_SECURE:false}
+  resend:
+    api-key: ${RESEND_API_KEY:}
+    from: "${RESEND_FROM:SoporteHub <onboarding@resend.dev>}"
