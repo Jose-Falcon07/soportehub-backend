@@ -28,7 +28,6 @@ services:
       # El .env trae PORT=8081; se fija aquí también para que el HEALTHCHECK
       # del Dockerfile sondee el mismo puerto publicado arriba.
       PORT: 8081
-
       POSTGRES_DB: ${DB_NAME}
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
