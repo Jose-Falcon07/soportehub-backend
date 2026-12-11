@@ -37,7 +37,8 @@ public class RateLimitFilter extends OncePerRequestFilter {
   private static final Logger log = LoggerFactory.getLogger(RateLimitFilter.class);
 
   /** Listas con SQL y filtros: las consultas más costosas de la API. */
-  private static final Set<String> HEAVY_PATHS = Set.of("/api/inbox", "/api/queue", "/api/my-tickets");
+  private static final Set<String> HEAVY_PATHS = Set.of("/api/v1/tickets/inbox", "/api/v1/tickets/queue",
+      "/api/v1/tickets/my-tickets");
 
   private record Bucket(String key, RateLimitProperties.Rule rule) {
   }
