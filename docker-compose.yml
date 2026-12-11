@@ -1,4 +1,3 @@
-
 name: soportehub-dev
 
 services:
@@ -7,7 +6,6 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-
 
     container_name: soportehub_api_dev
 
@@ -26,11 +24,10 @@ services:
       - "8081:8081"
 
     environment:
-     # SPRING_PROFILES_ACTIVE: dev
+      # SPRING_PROFILES_ACTIVE: dev
       # El .env trae PORT=8081; se fija aquí también para que el HEALTHCHECK
       # del Dockerfile sondee el mismo puerto publicado arriba.
       PORT: 8081
-
       POSTGRES_DB: ${DB_NAME}
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
@@ -53,6 +50,7 @@ services:
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-soportehub_db}
       POSTGRES_USER: ${POSTGRES_USER:-root}
+      DB_URL: jdbc:postgresql://postgres:5432/${DB_NAME}
       # Con `${POSTGRES_PASSWORD}` sin default y la variable ausente del .env,
       # Postgres abortaba el arranque: "Database is uninitialized and superuser
       # password is not specified".
@@ -116,7 +114,6 @@ services:
 volumes:
   soportehub_postgres_data:
   soportehub_redis_data:
-
 
 networks:
   soportehub:

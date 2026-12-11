@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<!--/* Uso: <head th:replace="~{fragments :: head(#{clave.titulo})}"></head> */-->
+
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title}">SoporteHub</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+
+<body>
+  <!--/* Uso: <nav th:replace="~{fragments :: menu}"></nav>
+       La vista solo oculta opciones por comodidad; la seguridad real esta en @PreAuthorize. */-->
+  <nav class="menu" th:fragment="menu">
+    <strong th:text="#{app.name}">SoporteHub</strong>
+    <a th:href="@{/inbox}" sec:authorize="hasAnyRole('COMPANY_ADMIN','SUPERVISOR','AGENT')" th:text="#{menu.inbox}">Mi
+      bandeja</a>
+    <a th:href="@{/queue}" sec:authorize="hasAnyRole('COMPANY_ADMIN','SUPERVISOR')" th:text="#{menu.queue}">Cola
+      general</a>
+    <a th:href="@{/my-tickets}" sec:authorize="hasRole('REQUESTER')" th:text="#{menu.myTickets}">Mis tickets</a>
+    <a th:href="@{/tickets/new}" sec:authorize="hasAnyRole('COMPANY_ADMIN','SUPERVISOR','AGENT','REQUESTER')"
+      th:text="#{menu.newTicket}">Nuevo ticket</a>
+    <a th:href="@{/settings}" sec:authorize="hasRole('COMPANY_ADMIN')" th:text="#{menu.settings}">Configuración</a>
+    <a th:href="@{/users}" sec:authorize="hasRole('COMPANY_ADMIN')" th:text="#{menu.users}">Usuarios</a>
+    <a th:href="@{/organizations}" sec:authorize="hasRole('SUPER_ADMIN')" th:text="#{menu.organizations}">Empresas</a>
+    <form th:action="@{/logout}" method="post">
+      <button type="submit" th:text="#{menu.logout}">Cerrar sesión</button>
+    </form>
+  </nav>
+</body>
+
+</html>

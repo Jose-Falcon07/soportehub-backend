@@ -1,6 +1,6 @@
 package com.soportehub.backend.user.controller;
 
-import java.util.Arrays;
+import java.util.List;
 
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
@@ -11,34 +11,37 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import com.soportehub.backend.infrastructure.security.TenantContext;
+import com.soportehub.backend.invitation.service.InvitationService;
 import com.soportehub.backend.role.entity.RoleName;
-import com.soportehub.backend.user.dto.InviteUserCommand;
 import com.soportehub.backend.user.repository.UserRepository;
-import com.soportehub.backend.user.service.InviteUserHandler;
 
+/**
+ * Usuarios de la empresa del administrador (la empresa siempre sale del token).
+ */
 @Controller
 @RequestMapping("/users")
 @PreAuthorize("hasRole('COMPANY_ADMIN')")
 public class UserController {
 
   private final UserRepository users;
-  private final InviteUserHandler invite;
+  private final InvitationService invitations;
 
-  public UserController(UserRepository users, InviteUserHandler invite) {
+  public UserController(UserRepository users, InvitationService invitations) {
     this.users = users;
-    this.invite = invite;
+    this.invitations = invitations;
   }
 
   @GetMapping
-  public String list(Model model) {
+  public String page(Model model) {
     model.addAttribute("users", users.findByOrganizationIdOrderByFullName(TenantContext.require()));
-    model.addAttribute("roles", Arrays.stream(RoleName.values()).filter(r -> r != RoleName.SUPER_ADMIN).toList());
+    model.addAttribute("roles",
+        List.of(RoleName.SUPERVISOR, RoleName.AGENT, RoleName.REQUESTER, RoleName.COMPANY_ADMIN));
     return "users";
   }
 
   @PostMapping
   public String invite(@RequestParam String fullName, @RequestParam String email, @RequestParam RoleName role) {
-    invite.handle(new InviteUserCommand(fullName, email, role));
+    invitations.inviteToMyCompany(fullName, email, role);
     return "redirect:/users";
   }
 }

@@ -8,32 +8,33 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import com.soportehub.backend.organization.dto.RegisterOrganizationCommand;
 import com.soportehub.backend.organization.repository.OrganizationRepository;
-import com.soportehub.backend.organization.service.RegisterOrganizationHandler;
+import com.soportehub.backend.organization.service.OrganizationCommandHandler;
 
+/** Solo el Super Administrador (no pertenece a ninguna empresa). */
 @Controller
 @RequestMapping("/organizations")
 @PreAuthorize("hasRole('SUPER_ADMIN')")
 public class OrganizationController {
 
   private final OrganizationRepository organizations;
-  private final RegisterOrganizationHandler register;
+  private final OrganizationCommandHandler handler;
 
-  public OrganizationController(OrganizationRepository organizations, RegisterOrganizationHandler register) {
+  public OrganizationController(OrganizationRepository organizations, OrganizationCommandHandler handler) {
     this.organizations = organizations;
-    this.register = register;
+    this.handler = handler;
   }
 
   @GetMapping
-  public String list(Model model) {
+  public String page(Model model) {
     model.addAttribute("organizations", organizations.findAll());
     return "organizations";
   }
 
   @PostMapping
-  public String create(@RequestParam String name, @RequestParam String adminName, @RequestParam String adminEmail) {
-    register.handle(new RegisterOrganizationCommand(name, adminName, adminEmail));
+  public String create(@RequestParam String name, @RequestParam String adminName,
+      @RequestParam String adminEmail) {
+    handler.create(name, adminName, adminEmail);
     return "redirect:/organizations";
   }
 }
