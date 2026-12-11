@@ -42,28 +42,12 @@
     	<artifactId>spring-boot-starter-data-redis</artifactId>
 	</dependency>
 
-	<!-- JWT: api -->
+	<!-- JWE: api -->
 	<dependency>
-    	<groupId>io.jsonwebtoken</groupId>
-    	<artifactId>jjwt-api</artifactId>
-    	<version>0.13.0</version>
-	</dependency>
-
-	<!-- JWT: implementacion -->
-	<dependency>
-    	<groupId>io.jsonwebtoken</groupId>
-    	<artifactId>jjwt-impl</artifactId>
-    	<version>0.13.0</version>
-    	<scope>runtime</scope>
-	</dependency>
-
-	<!-- JWT: seralizacion json -->
-	<dependency>
-    	<groupId>io.jsonwebtoken</groupId>
-    	<artifactId>jjwt-jackson</artifactId>
-    	<version>0.13.0</version>
-    	<scope>runtime</scope>
-	</dependency>
+  <groupId>com.nimbusds</groupId>
+  <artifactId>nimbus-jose-jwt</artifactId>
+  <version>10.9</version>
+</dependency>
 
 <!-- Jackson Databind -->
 	<dependency>
